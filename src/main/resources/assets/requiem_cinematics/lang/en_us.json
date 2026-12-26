@@ -1,0 +1,18 @@
+{
+  "requiem_cinematics.screen": "The Between",
+  "requiem_cinematics.deferred": "Your decision will be waiting when you return.",
+  "requiem_cinematics.confirm_title": "Accept final death?",
+  "requiem_cinematics.confirm_body": "The world's final-death policy will take effect.",
+  "requiem_cinematics.confirm_accept": "Accept Final Death",
+  "requiem_cinematics.confirm_cancel": "Go Back",
+  "requiem_cinematics.skip": "Skip",
+  "requiem_cinematics.limbo": "Limbo",
+  "requiem_cinematics.limbo_menu": "Open menu",
+  "requiem_cinematics.dialogue_continue": "Click to continue",
+  "requiem_cinematics.thought_place": "What is this place?",
+  "requiem_cinematics.thought_alive": "Am I still here?",
+  "requiem_cinematics.thought_here": "How long have I been here?",
+  "requiem_cinematics.unlimited": "Unlimited lives",
+  "requiem_cinematics.lives": "Lives remaining: %s"
+}
+

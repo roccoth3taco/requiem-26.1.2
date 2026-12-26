@@ -1,0 +1,41 @@
+#version 330
+
+in vec2 uv;
+flat in vec4 tint;
+flat in vec2 scene;
+flat in vec2 pointer;
+out vec4 fragColor;
+
+// Integer lattice coordinates give both neighboring cells exactly the same corner value.
+float hash(ivec2 cell) {
+    uvec2 key = uvec2(cell);
+    uint value = key.x * 0x9e3779b9u + key.y * 0x85ebca6bu;
+    value = (value ^ (value >> 16)) * 0x7feb352du;
+    value = (value ^ (value >> 15)) * 0x846ca68bu;
+    return float((value ^ (value >> 16)) >> 8) * (1.0 / 16777216.0);
+}
+
+float noise(vec2 p) {
+    ivec2 i = ivec2(floor(p));
+    vec2 f = fract(p);
+    f *= f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + ivec2(1, 0)), f.x),
+               mix(hash(i + ivec2(0, 1)), hash(i + ivec2(1, 1)), f.x), f.y);
+}
+
+void main() {
+    vec2 aspect = vec2(scene.y, 1.0);
+    vec2 p = (uv - 0.5) * aspect;
+    vec2 pointerOffset = (pointer - 0.5) * aspect;
+    vec2 drift = vec2(scene.x * 0.0045, -scene.x * 0.00275);
+    vec2 q = (p - pointerOffset * 0.035) * vec2(3.2, 5.0) + drift;
+    float cloud = 0.57 * noise(q) + 0.28 * noise(q * 2.17 + 5.3)
+                + 0.15 * noise(q * 4.38 - drift * 0.8);
+    float arc = p.y + 0.28 * p.x + 0.14 * sin(2.9 * p.x + 0.4);
+    float ribbon = exp(-14.0 * pow(abs(arc + 0.25 * (cloud - 0.5)), 2.0));
+    float filament = pow(max(0.0, 1.0 - 2.1 * abs(arc - 0.16)), 5.0);
+    float shimmer = 0.88 + 0.03 * sin(0.065 * scene.x + 2.5 * cloud + p.x * 1.8);
+    float strength = (0.27 * ribbon * smoothstep(0.27, 0.83, cloud) + 0.07 * filament) * shimmer;
+    vec3 color = mix(vec3(0.16, 0.36, 0.52), tint.rgb, smoothstep(0.16, 0.86, cloud));
+    fragColor = vec4(color, strength * tint.a);
+}

@@ -1,0 +1,35 @@
+modLoader = "kotlinforforge"
+loaderVersion = "[6.5.0,)"
+license = "BML-1.1"
+
+[[mods]]
+modId = "requiem_cinematics"
+version = "0.1.3"
+displayName = "Requiem"
+description = "Cinematic death, resurrection, and configurable mortality. Unofficial 26.1.2 port."
+logoFile = "assets/requiem_cinematics/icon.png"
+displayURL = "https://github.com/BareMinimumStudios/requiem"
+authors = "pokesmells"
+
+[[mixins]]
+config = "requiem_cinematics.mixins.json"
+
+[[dependencies.requiem_cinematics]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2]"
+
+[[dependencies.requiem_cinematics]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2,)"
+
+[[dependencies.requiem_cinematics]]
+modId = "kotlinforforge"
+type = "required"
+versionRange = "[6.5.0,)"
+
+[[dependencies.requiem_cinematics]]
+modId = "fzzy_config"
+type = "required"
+versionRange = "[0.7.7,)"
